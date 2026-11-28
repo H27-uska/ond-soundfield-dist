@@ -33,12 +33,12 @@ jobs:
           mkdir -p site
           cp latest.yml site/latest.yml
           grep -q '^version: 1.2.0$' site/latest.yml
-          grep -q 'https://aka.doubaocdn.com/s/aep3RUrEKH' site/latest.yml
+          grep -q 'https://aka.doubaocdn.com/s/pUMInPPRVF' site/latest.yml
           cat > site/index.html <<'EOF'
           <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>OND 声场</title></head>
           <body style="font-family:system-ui;max-width:640px;margin:60px auto;line-height:1.7">
           <h1>OND 声场 1.2.0</h1>
-          <p>下载安装包：<a href="https://aka.doubaocdn.com/s/aep3RUrEKH">OND-Soundfield-Setup-1.2.0.exe</a></p>
+          <p>下载安装包：<a href="https://aka.doubaocdn.com/s/pUMInPPRVF">OND-Soundfield-Setup-1.2.0.exe</a></p>
           <p>已安装 1.1.0 的用户请手动安装本版一次，之后新版本会自动更新。</p>
           </body></html>
           EOF
