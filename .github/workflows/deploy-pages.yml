@@ -1,0 +1,66 @@
+name: Deploy OND update site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download release assets
+        env:
+          EXE_URL: https://aka.doubaocdn.com/s/hJT39VtCs0
+          BLOCKMAP_URL: https://aka.doubaocdn.com/s/lQc1I3sdxR
+          LATEST_URL: https://aka.doubaocdn.com/s/fw2NZdkqp7
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          curl -fL --retry 3 --retry-delay 5 "$EXE_URL" -o site/OND-Soundfield-Setup-1.2.0.exe
+          curl -fL --retry 3 --retry-delay 5 "$BLOCKMAP_URL" -o site/OND-Soundfield-Setup-1.2.0.exe.blockmap
+          curl -fL --retry 3 --retry-delay 5 "$LATEST_URL" -o site/latest.yml
+          echo "3701083cad7a6dd016308623d7fba0907c66105ec99c8363657e98546692f669  site/OND-Soundfield-Setup-1.2.0.exe" | sha256sum -c -
+          grep -q '^version: 1.2.0$' site/latest.yml
+
+      - name: Create landing page
+        run: |
+          cat > site/index.html <<'EOF'
+          <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>OND 声场</title></head>
+          <body style="font-family:system-ui;max-width:640px;margin:60px auto;line-height:1.7">
+          <h1>OND 声场 1.2.0</h1>
+          <p>下载安装包：<a href="OND-Soundfield-Setup-1.2.0.exe">OND-Soundfield-Setup-1.2.0.exe</a></p>
+          <p>已安装 1.1.0 的用户请手动安装本版一次，之后新版本会自动更新。</p>
+          </body></html>
+          EOF
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
