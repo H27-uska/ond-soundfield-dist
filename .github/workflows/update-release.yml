@@ -19,13 +19,13 @@ jobs:
 
       - name: Download final production assets
         env:
-          EXE_URL: https://aka.doubaocdn.com/s/aep3RUrEKH
-          BLOCKMAP_URL: https://aka.doubaocdn.com/s/mLf3nPn5iM
+          EXE_URL: https://aka.doubaocdn.com/s/pUMInPPRVF
+          BLOCKMAP_URL: https://aka.doubaocdn.com/s/FNq58G8od9
         run: |
           set -euo pipefail
           curl -fL --retry 3 --retry-delay 5 "$EXE_URL" -o OND-Soundfield-Setup-1.2.0.exe
           curl -fL --retry 3 --retry-delay 5 "$BLOCKMAP_URL" -o OND-Soundfield-Setup-1.2.0.exe.blockmap
-          echo "7390e292999e8f8f2ab83f23a73a06c6e350ada1b947553ac3f84133eb6799ae  OND-Soundfield-Setup-1.2.0.exe" | sha256sum -c -
+          echo "a9336447857448724ad9053b9874cfcf5ed6e884a999ad11ba3f49c57b3cd58a  OND-Soundfield-Setup-1.2.0.exe" | sha256sum -c -
 
       - name: Update release assets
         env:
