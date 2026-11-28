@@ -1,0 +1,39 @@
+name: Update OND release assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download final production assets
+        env:
+          EXE_URL: https://aka.doubaocdn.com/s/aep3RUrEKH
+          BLOCKMAP_URL: https://aka.doubaocdn.com/s/mLf3nPn5iM
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 5 "$EXE_URL" -o OND-Soundfield-Setup-1.2.0.exe
+          curl -fL --retry 3 --retry-delay 5 "$BLOCKMAP_URL" -o OND-Soundfield-Setup-1.2.0.exe.blockmap
+          echo "7390e292999e8f8f2ab83f23a73a06c6e350ada1b947553ac3f84133eb6799ae  OND-Soundfield-Setup-1.2.0.exe" | sha256sum -c -
+
+      - name: Update release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.2.0 \
+            OND-Soundfield-Setup-1.2.0.exe \
+            OND-Soundfield-Setup-1.2.0.exe.blockmap \
+            latest.yml \
+            --clobber
