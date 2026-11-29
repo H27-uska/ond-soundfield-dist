@@ -1,8 +1,8 @@
-version: 1.4.0
+version: 1.5.0
 files:
-  - url: https://aka.doubaocdn.com/s/UACN9UrCNT
-    sha512: LXsZwS4fNy0ICc6L5MLTK04hHuf3U8Fl6Oyge+BnCZn/CI2q3I5quo0X45jzJYyelXekgVovLFI+OZvU67PorQ==
-    size: 122192006
-path: OND-Soundfield-Setup-1.4.0.exe
-sha512: LXsZwS4fNy0ICc6L5MLTK04hHuf3U8Fl6Oyge+BnCZn/CI2q3I5quo0X45jzJYyelXekgVovLFI+OZvU67PorQ==
-releaseDate: '2026-11-29T03:54:13.785Z'
+  - url: https://aka.doubaocdn.com/s/0Jvingdzvz
+    sha512: hbTd1wts9P7TBeotv+QCy6mXrQK+B+zFLWrFsVT+lNg5C8Qk2F6Me/UEiFl0L2s7IctUR6QDtIu/QaqO+F/E1w==
+    size: 122229075
+path: OND-Soundfield-Setup-1.5.0.exe
+sha512: hbTd1wts9P7TBeotv+QCy6mXrQK+B+zFLWrFsVT+lNg5C8Qk2F6Me/UEiFl0L2s7IctUR6QDtIu/QaqO+F/E1w==
+releaseDate: '2026-11-29T06:45:23.312Z'
