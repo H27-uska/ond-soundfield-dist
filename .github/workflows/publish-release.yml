@@ -17,31 +17,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download release assets
+      - name: Download installer
         env:
-          EXE_URL: https://aka.doubaocdn.com/s/hJT39VtCs0
-          BLOCKMAP_URL: https://aka.doubaocdn.com/s/lQc1I3sdxR
-          LATEST_URL: https://aka.doubaocdn.com/s/fw2NZdkqp7
+          EXE_URL: https://aka.doubaocdn.com/s/jxGdAgusIp
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 5 "$EXE_URL" -o OND-Soundfield-Setup-1.2.0.exe
-          curl -fL --retry 3 --retry-delay 5 "$BLOCKMAP_URL" -o OND-Soundfield-Setup-1.2.0.exe.blockmap
-          curl -fL --retry 3 --retry-delay 5 "$LATEST_URL" -o latest.yml
-          echo "3701083cad7a6dd016308623d7fba0907c66105ec99c8363657e98546692f669  OND-Soundfield-Setup-1.2.0.exe" | sha256sum -c -
-          grep -q '^version: 1.2.0$' latest.yml
+          curl -fL --retry 3 --retry-delay 5 "$EXE_URL" -o OND-Soundfield-Setup-1.6.6.exe
+          echo "343fd8c13f3ed95147b1d97847d239af9d367e84f4140012cefb2f1adedeb7b1  OND-Soundfield-Setup-1.6.6.exe" | sha256sum -c -
+          test "$(stat -c%s OND-Soundfield-Setup-1.6.6.exe)" = "103948658"
+          grep -q '^version: 1.6.6$' latest.yml
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.2.0 >/dev/null 2>&1; then
-            echo "Release v1.2.0 already exists; skipping."
+          if gh release view v1.6.6 >/dev/null 2>&1; then
+            echo "Release v1.6.6 already exists; skipping."
             exit 0
           fi
-          gh release create v1.2.0 \
-            OND-Soundfield-Setup-1.2.0.exe \
-            OND-Soundfield-Setup-1.2.0.exe.blockmap \
+          gh release create v1.6.6 \
+            OND-Soundfield-Setup-1.6.6.exe \
             latest.yml \
-            --title "OND 声场 1.2.0" \
-            --notes $'OND 声场桌面端 1.2.0。\n\n从本版起支持后台自动更新：启动后自动检查、静默下载，退出时安装。\n\n首次使用请下载并安装 OND-Soundfield-Setup-1.2.0.exe；已安装 1.1.0 的用户请手动安装本版一次，之后新版本会自动更新。'
+            --title "OND 声场 1.6.6" \
+            --notes $'OND 声场桌面端 1.6.6。\n\n本版把本地封面缓存的 256MB 上限带入安装包。\n\n安装包未做代码签名，Windows 可能提示“未知发布者”；请点“更多信息 → 仍要运行”。'
