@@ -1,8 +1,8 @@
-version: 1.7.22
+version: 1.7.23
 files:
-  - url: https://aka.doubaocdn.com/s/vh72dXwyq8
-    sha512: 44q1LSxXoFmdW7bbKItyVQJTBSAGHzP8IG/vzHfOziQI1bwqjWePSdIF1TIAFt5Tcs/mTiCzU6JAMVTXqJEWTQ==
-    size: 108389571
-path: OND-Soundfield-Setup-1.7.22.exe
-sha512: 44q1LSxXoFmdW7bbKItyVQJTBSAGHzP8IG/vzHfOziQI1bwqjWePSdIF1TIAFt5Tcs/mTiCzU6JAMVTXqJEWTQ==
-releaseDate: '2026-12-27T14:36:41.792Z'
+  - url: https://aka.doubaocdn.com/s/vQSefJYgUV
+    sha512: LReiHFcqkNpn0/yukJheuy/IGULoTQwpk+UmxHu3BEqqiQFuFsVj4Y+xW13lLgBFpExsJdPd7cbEKbGGHwVvKg==
+    size: 108370511
+path: OND-Soundfield-Setup-1.7.23.exe
+sha512: LReiHFcqkNpn0/yukJheuy/IGULoTQwpk+UmxHu3BEqqiQFuFsVj4Y+xW13lLgBFpExsJdPd7cbEKbGGHwVvKg==
+releaseDate: '2026-12-31T12:28:57.165Z'
